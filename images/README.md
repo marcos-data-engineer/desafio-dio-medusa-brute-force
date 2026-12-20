@@ -1,6 +1,6 @@
 # Imagens e Capturas de Tela do Laboratório
 
-Adicione aqui as capturas de tela obtidas durante a execução do desafio:
+Capturas de tela e diagrama ilustrativos (simulados) do laboratório:
 
 1. `topologia.png`: Diagrama da rede Host-Only no VirtualBox.
 2. `nmap-scan.png`: Saída da varredura de portas abertas (FTP, HTTP/DVWA, SMB).
